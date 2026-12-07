@@ -104,14 +104,83 @@
   position: absolute;
   top: 16px; right: 20px; font-size: 2rem; background: none; border: none; color: #5c7269; cursor: pointer;
 }
+/* 🏛️ 全系統 1~7 大廳統一跨廳導覽列 */
+.hall6-nav-strip {
+  background: #16362d;
+  border-bottom: 1px solid rgba(184, 204, 190, 0.28);
+  padding: 9px 20px;
+}
+.unified-hall-nav {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.nav-chip {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: #e5ece6;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  transition: all 0.18s;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.nav-chip:hover { transform: translateY(-1px); background: rgba(255, 255, 255, 0.16); }
+.hall-chip-1:hover { border-color: #16a34a; color: #86efac; }
+.hall-chip-2:hover { border-color: #7c3aed; color: #d8b4fe; }
+.hall-chip-3:hover { border-color: #2563eb; color: #93c5fd; }
+.hall-chip-4:hover { border-color: #dc2626; color: #fca5a5; }
+.hall-chip-5:hover { border-color: #f59e0b; color: #fde68a; }
+.hall-chip-6.active {
+  background: #ffffff !important;
+  color: #16362d !important;
+  border-color: #ffffff !important;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25) !important;
+}
+.hall-chip-7:hover { border-color: #0d9488; color: #5eead4; }
 </style>
+<style id="zeroFlashPinShield">
+  html.pin-locked, html.pin-locked body { background: #16362d !important; overflow: hidden !important; }
+  html.pin-locked body > *:not(#pinLockModal) { display: none !important; visibility: hidden !important; opacity: 0 !important; }
+  html:not(.pin-locked) #pinLockModal { display: none !important; }
+</style>
+<script>
+  (function preLockZeroFlash() {
+    try {
+      if (sessionStorage.getItem('bio_teacher_auth_passed') !== 'true') {
+        document.documentElement.classList.add('pin-locked');
+      }
+    } catch (e) {
+      document.documentElement.classList.add('pin-locked');
+    }
+  })();
+</script>
 </head>
 <body>
+
+  <!-- 🔒 頁面強制安全門禁 PIN 密碼鎖 Modal（置頂第一幀零閃屏） -->
+  <div id="pinLockModal" class="pin-modal-overlay">
+    <div class="pin-modal-card">
+      <div class="pin-icon">🔒</div>
+      <h2>大廳六：生物探索群島 安全鎖</h2>
+      <p>本專區為教師白板派卷與章節總管平台<br>請輸入教師授權 PIN 碼以解除鎖定</p>
+      <input type="password" id="pinInput" placeholder="請輸入密碼" maxlength="10" autocomplete="off">
+      <div id="pinErrorMsg" class="pin-error-text"></div>
+      <button type="button" id="btnSubmitPin" class="btn-pin-submit">🔓 解鎖進入大廳</button>
+    </div>
+  </div>
 
   <!-- 頂部導覽列 (100% 對齊正課版型) -->
   <header class="navbar">
     <a href="index.html" class="navbar-brand">
-      <span>🌿 國中生物 3D 探索群島平台</span>
+      <span>🏝️ 大廳六 ‧ 國中生物 3D 探索群島</span>
       <span class="navbar-badge">7年級自然領域</span>
     </a>
     <div class="nav-actions">
@@ -121,6 +190,19 @@
       <span style="font-size: 0.9rem; color: #b8ccbe;">智慧白板派卷系統</span>
     </div>
   </header>
+
+  <!-- 全大廳統一 1~7 號導覽列 -->
+  <div class="hall6-nav-strip">
+    <nav class="unified-hall-nav" aria-label="全系統七大廳導覽">
+      <a href="https://zeroseven-hue.github.io/bio-games/" class="nav-chip hall-chip-1"><span>🎮</span> 大廳一：共用題庫遊戲</a>
+      <a href="https://zeroseven-hue.github.io/bio-standalone-games/" class="nav-chip hall-chip-2"><span>🧩</span> 大廳二：獨立單元遊戲</a>
+      <a href="https://zeroseven-hue.github.io/bio-tools/" class="nav-chip hall-chip-3"><span>🛠️</span> 大廳三：課堂教學工具</a>
+      <a href="https://zeroseven-hue.github.io/bio-classroom/" class="nav-chip hall-chip-4"><span>🏫</span> 大廳四：班級經營神器</a>
+      <a href="https://zeroseven-hue.github.io/bio-dashboard/" class="nav-chip hall-chip-5"><span>📊</span> 大廳五：課堂評量神器</a>
+      <a href="index.html" class="nav-chip hall-chip-6 active"><span>🏝️</span> 大廳六：生物探索群島</a>
+      <a href="https://zeroseven-hue.github.io/bio-review/" class="nav-chip hall-chip-7"><span>💎</span> 大廳七：寒暑輔複習</a>
+    </nav>
+  </div>
 
   <div class="container">
     
@@ -440,18 +522,6 @@
 
   </div>
 
-  <!-- 🔒 頁面強制安全門禁 PIN 密碼鎖 Modal (預設 8088，阻擋未授權進入) -->
-  <div id="pinLockModal" class="pin-modal-overlay">
-    <div class="pin-modal-card">
-      <div class="pin-icon">🔒</div>
-      <h2>生物探索群島 ‧ 教師管理安全門禁</h2>
-      <p>本專區為教師白板派卷與章節總管平台<br>請輸入教師授權 PIN 碼以解除鎖定</p>
-      <input type="password" id="pinInput" placeholder="••••" maxlength="6" autocomplete="off">
-      <div id="pinErrorMsg" class="pin-error-text"></div>
-      <button type="button" id="btnSubmitPin" class="btn-pin-submit">確認解鎖進入大廳</button>
-    </div>
-  </div>
-
   <!-- 巨幅白板全螢幕 QR Code 投影視窗 -->
   <div id="fullscreenQrModal" class="modal-overlay-fullscreen" onclick="closeFullscreenQR(event)">
     <div class="fullscreen-qr-card" onclick="event.stopPropagation()">
@@ -613,12 +683,14 @@
         if (!modal) return;
 
         if (isAuthed()) {
+          document.documentElement.classList.remove('pin-locked');
           modal.classList.add('hidden');
           document.body.style.overflow = 'auto';
           return;
         }
 
         // 未驗證：強制彈窗鎖定大廳首頁
+        document.documentElement.classList.add('pin-locked');
         modal.classList.remove('hidden');
         document.body.style.overflow = 'hidden';
         if (pinInput) setTimeout(() => pinInput.focus(), 200);
@@ -628,6 +700,7 @@
           const validPin = localStorage.getItem(PIN_KEY) || DEFAULT_PIN;
           if (entered === validPin) {
             setAuthed();
+            document.documentElement.classList.remove('pin-locked');
             modal.classList.add('hidden');
             document.body.style.overflow = 'auto';
             if (pinInput) pinInput.value = '';
