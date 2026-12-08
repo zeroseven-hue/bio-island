@@ -78,10 +78,16 @@
 }
 .btn-pin-submit:hover { opacity: 0.95 !important; transform: translateY(-1px) !important; }
 
-/* 巨幅全螢幕白板投影 Modal */
+/* 巨幅全螢幕白板投影 Modal（同步完整適配手機小螢幕，QR Code 永不超框裁切） */
 .modal-overlay-fullscreen {
   position: fixed;
-  top: 0; left: 0; width: 100vw; height: 100vh;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-height: 100vh;
+  padding: 14px;
+  box-sizing: border-box;
+  overflow-y: auto;
   background: rgba(18, 38, 32, 0.95);
   backdrop-filter: blur(12px);
   display: none;
@@ -92,17 +98,70 @@
 .modal-overlay-fullscreen.active { display: flex; }
 .fullscreen-qr-card {
   background: #ffffff;
-  padding: 40px;
-  border-radius: 26px;
+  padding: clamp(20px, 5vw, 38px) clamp(16px, 4.5vw, 36px);
+  border-radius: 24px;
   text-align: center;
   box-shadow: 0 25px 60px rgba(0,0,0,0.5);
-  max-width: 600px;
-  width: 90%;
+  max-width: 560px;
+  width: 100%;
+  max-height: calc(100dvh - 28px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-sizing: border-box;
   position: relative;
 }
 .fullscreen-close-btn {
   position: absolute;
-  top: 16px; right: 20px; font-size: 2rem; background: none; border: none; color: #5c7269; cursor: pointer;
+  top: 12px; right: 14px; font-size: 1.8rem; line-height: 1; background: none; border: none; color: #5c7269; cursor: pointer;
+  width: 38px; height: 38px; display: inline-grid; place-items: center; border-radius: 50%;
+}
+.fs-qr-frame {
+  background: #ffffff;
+  padding: clamp(10px, 3vw, 18px);
+  border-radius: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  box-sizing: border-box;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  border: 1.5px solid #d1ddd4;
+}
+#fsQrcodeCanvas {
+  width: min(320px, calc(100vw - 96px), 46dvh);
+  height: min(320px, calc(100vw - 96px), 46dvh);
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+#fsQrcodeCanvas canvas,
+#fsQrcodeCanvas img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  display: block !important;
+  object-fit: contain;
+}
+#qrcodePreview canvas,
+#qrcodePreview img {
+  max-width: 100% !important;
+  height: auto !important;
+  display: block;
+  margin: 0 auto;
+}
+@media (max-width: 520px) {
+  #fsTitle {
+    font-size: 1.25rem !important;
+    padding: 0 28px;
+  }
+  #fsSubtitle {
+    font-size: 0.9rem !important;
+    margin-bottom: 12px !important;
+  }
 }
 /* 🏛️ 全系統 1~7 大廳統一跨廳導覽列 */
 .hall6-nav-strip {
@@ -275,7 +334,7 @@
           <div style="font-size:0.8rem; color:#5c7269; margin-top:6px; font-weight:700;">📷 平板相機掃碼直接進入</div>
         </div>
 
-        <div style="flex:1; min-width:300px;">
+        <div style="flex:1; min-width:min(300px, 100%);">
           <h3 id="previewTitle" style="font-size:1.25rem; font-weight:800; color:#19382f; margin-bottom:8px;">
             【群島全覽】生物 3D 探索群島 ✕ 宏觀海圖與渡輪全景導覽
           </h3>
@@ -529,19 +588,19 @@
       <h2 id="fsTitle" style="font-size:1.6rem; font-weight:800; color:#19382f; margin-bottom:8px;">📱 請拿起平板掃碼登島</h2>
       <p id="fsSubtitle" style="font-size:1.05rem; color:#4b6257; margin-bottom:16px;">【群島全覽】生物 3D 探索群島</p>
       
-      <div style="background:#ffffff; padding:18px; border-radius:18px; display:inline-block; box-shadow:0 10px 30px rgba(0,0,0,0.08); border:1.5px solid #d1ddd4;">
+      <div class="fs-qr-frame">
         <div id="fsQrcodeCanvas"></div>
       </div>
 
       <!-- 🌟 QR Code 下方：直接開啟網址與一鍵複製按鈕群 -->
-      <div style="margin-top:16px; display:flex; flex-direction:column; align-items:center; gap:10px; width:100%; max-width:380px; margin-left:auto; margin-right:auto;">
-        <div style="display:flex; width:100%; gap:8px;">
-          <input type="text" id="fsModalUrlInput" readonly style="flex:1; padding:8px 12px; font-size:0.85rem; border:1.5px solid #c7d6cd; border-radius:8px; background:#f4f7f5; color:#224a3e; text-overflow:ellipsis;" value="">
-          <button type="button" id="fsModalCopyBtn" onclick="copyModalUrl(this)" style="padding:8px 14px; font-size:0.88rem; font-weight:700; background:#224a3e; color:#ffffff; border:none; border-radius:8px; cursor:pointer; white-space:nowrap; transition:all 0.2s;">
+      <div style="margin-top:14px; display:flex; flex-direction:column; align-items:center; gap:10px; width:100%; max-width:380px; margin-left:auto; margin-right:auto; box-sizing:border-box;">
+        <div style="display:flex; width:100%; gap:8px; min-width:0;">
+          <input type="text" id="fsModalUrlInput" readonly style="flex:1; min-width:0; padding:8px 10px; font-size:0.84rem; border:1.5px solid #c7d6cd; border-radius:8px; background:#f4f7f5; color:#224a3e; text-overflow:ellipsis;" value="">
+          <button type="button" id="fsModalCopyBtn" onclick="copyModalUrl(this)" style="padding:8px 12px; font-size:0.85rem; font-weight:700; background:#224a3e; color:#ffffff; border:none; border-radius:8px; cursor:pointer; white-space:nowrap; flex-shrink:0; transition:all 0.2s;">
             📋 複製網址
           </button>
         </div>
-        <a id="fsModalOpenLink" href="#" target="_blank" style="display:inline-flex; align-items:center; justify-content:center; gap:6px; width:100%; padding:10px 16px; font-size:0.95rem; font-weight:800; color:#ffffff; background:#059669; text-decoration:none; border-radius:10px; box-shadow:0 4px 12px rgba(5,150,105,0.25); transition:all 0.2s;">
+        <a id="fsModalOpenLink" href="#" target="_blank" style="display:inline-flex; align-items:center; justify-content:center; gap:6px; width:100%; box-sizing:border-box; padding:10px 14px; font-size:0.92rem; font-weight:800; color:#ffffff; background:#059669; text-decoration:none; border-radius:10px; box-shadow:0 4px 12px rgba(5,150,105,0.25); transition:all 0.2s;">
           🚀 直接點擊開啟此島學生端連動網址 ➔
         </a>
       </div>
