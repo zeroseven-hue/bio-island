@@ -162,7 +162,7 @@
     margin-bottom: 12px !important;
   }
 }
-/* 🏛️ 全系統 1~7 大廳統一跨廳導覽列 */
+/* 🏛️ 全系統 1~6 大廳統一跨廳導覽列 */
 .hall6-nav-strip {
   background: #16362d;
   border-bottom: 1px solid rgba(184, 204, 190, 0.28);
@@ -196,13 +196,13 @@
 .hall-chip-3:hover { border-color: #2563eb; color: #93c5fd; }
 .hall-chip-4:hover { border-color: #dc2626; color: #fca5a5; }
 .hall-chip-5:hover { border-color: #f59e0b; color: #fde68a; }
-.hall-chip-6.active {
-  background: #ffffff !important;
-  color: #16362d !important;
-  border-color: #ffffff !important;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25) !important;
+.hall-chip-5.active {
+  background: #f59e0b !important;
+  color: #ffffff !important;
+  border-color: #d97706 !important;
+  box-shadow: 0 3px 12px rgba(245, 158, 11, 0.35) !important;
 }
-.hall-chip-7:hover { border-color: #0d9488; color: #5eead4; }
+.hall-chip-6:hover { border-color: #0d9488; color: #5eead4; }
 </style>
 <style id="zeroFlashPinShield">
   html.pin-locked, html.pin-locked body { background: #16362d !important; overflow: hidden !important; }
@@ -227,7 +227,7 @@
   <div id="pinLockModal" class="pin-modal-overlay">
     <div class="pin-modal-card">
       <div class="pin-icon">🔒</div>
-      <h2>大廳六：生物探索群島 安全鎖</h2>
+      <h2>國中生物 3D 探索群島 安全鎖</h2>
       <p>本專區為教師白板派卷與章節總管平台<br>請輸入教師授權 PIN 碼以解除鎖定</p>
       <input type="password" id="pinInput" placeholder="請輸入密碼" maxlength="10" autocomplete="off">
       <div id="pinErrorMsg" class="pin-error-text"></div>
@@ -238,7 +238,7 @@
   <!-- 頂部導覽列 (100% 對齊正課版型) -->
   <header class="navbar">
     <a href="index.html" class="navbar-brand">
-      <span>🏝️ 大廳六 ‧ 國中生物 3D 探索群島</span>
+      <span>🏝️ 國中生物 3D 探索群島</span>
       <span class="navbar-badge">7年級自然領域</span>
     </a>
     <div class="nav-actions">
@@ -249,16 +249,15 @@
     </div>
   </header>
 
-  <!-- 全大廳統一 1~7 號導覽列 -->
+  <!-- 全大廳統一 1~6 號導覽列（本專區隸屬大廳五） -->
   <div class="hall6-nav-strip">
-    <nav class="unified-hall-nav" aria-label="全系統七大廳導覽">
+    <nav class="unified-hall-nav" aria-label="全系統六大廳導覽">
       <a href="https://zeroseven-hue.github.io/bio-games/" class="nav-chip hall-chip-1"><span>🎮</span> 大廳一：共用題庫遊戲</a>
       <a href="https://zeroseven-hue.github.io/bio-standalone-games/" class="nav-chip hall-chip-2"><span>🧩</span> 大廳二：獨立單元遊戲</a>
       <a href="https://zeroseven-hue.github.io/bio-tools/" class="nav-chip hall-chip-3"><span>🛠️</span> 大廳三：課堂教學工具</a>
       <a href="https://zeroseven-hue.github.io/bio-classroom/" class="nav-chip hall-chip-4"><span>🏫</span> 大廳四：班級經營神器</a>
-      <a href="https://zeroseven-hue.github.io/bio-dashboard/" class="nav-chip hall-chip-5"><span>📊</span> 大廳五：課堂評量神器</a>
-      <a href="index.html" class="nav-chip hall-chip-6 active"><span>🏝️</span> 大廳六：生物探索群島</a>
-      <a href="https://zeroseven-hue.github.io/bio-review/" class="nav-chip hall-chip-7"><span>💎</span> 大廳七：寒暑輔複習</a>
+      <a href="https://zeroseven-hue.github.io/bio-dashboard/" class="nav-chip hall-chip-5 active"><span>📊</span> 大廳五：課堂評量神器</a>
+      <a href="https://zeroseven-hue.github.io/bio-review/" class="nav-chip hall-chip-6"><span>💎</span> 大廳六：寒暑輔複習</a>
     </nav>
   </div>
 
