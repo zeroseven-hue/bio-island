@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>國中生物 3D 探索群島 派發與總覽大廳</title>
+  <title>國中生物 3D 探索群島 派發與總覽平台</title>
   <link rel="stylesheet" href="assets/css/hub.css?v=3.5">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -162,47 +162,6 @@
     margin-bottom: 12px !important;
   }
 }
-/* 🏛️ 全系統 1~6 大廳統一跨廳導覽列 */
-.hall6-nav-strip {
-  background: #16362d;
-  border-bottom: 1px solid rgba(184, 204, 190, 0.28);
-  padding: 9px 20px;
-}
-.unified-hall-nav {
-  max-width: 1200px;
-  margin: 0 auto;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-}
-.nav-chip {
-  padding: 5px 12px;
-  border-radius: 999px;
-  font-size: 0.82rem;
-  font-weight: 700;
-  text-decoration: none;
-  color: #e5ece6;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1.5px solid rgba(255, 255, 255, 0.25);
-  transition: all 0.18s;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-.nav-chip:hover { transform: translateY(-1px); background: rgba(255, 255, 255, 0.16); }
-.hall-chip-1:hover { border-color: #16a34a; color: #86efac; }
-.hall-chip-2:hover { border-color: #7c3aed; color: #d8b4fe; }
-.hall-chip-3:hover { border-color: #2563eb; color: #93c5fd; }
-.hall-chip-4:hover { border-color: #dc2626; color: #fca5a5; }
-.hall-chip-5:hover { border-color: #f59e0b; color: #fde68a; }
-.hall-chip-5.active {
-  background: #f59e0b !important;
-  color: #ffffff !important;
-  border-color: #d97706 !important;
-  box-shadow: 0 3px 12px rgba(245, 158, 11, 0.35) !important;
-}
-.hall-chip-6:hover { border-color: #0d9488; color: #5eead4; }
 </style>
 <style id="zeroFlashPinShield">
   html.pin-locked, html.pin-locked body { background: #16362d !important; overflow: hidden !important; }
@@ -231,35 +190,26 @@
       <p>本專區為教師白板派卷與章節總管平台<br>請輸入教師授權 PIN 碼以解除鎖定</p>
       <input type="password" id="pinInput" placeholder="請輸入密碼" maxlength="10" autocomplete="off">
       <div id="pinErrorMsg" class="pin-error-text"></div>
-      <button type="button" id="btnSubmitPin" class="btn-pin-submit">🔓 解鎖進入大廳</button>
+      <button type="button" id="btnSubmitPin" class="btn-pin-submit">🔓 解鎖進入平台</button>
     </div>
   </div>
 
-  <!-- 頂部導覽列 (100% 對齊正課版型) -->
+  <!-- 頂部導覽列 (100% 對齊正課與行動方程式子專案版型) -->
   <header class="navbar">
     <a href="index.html" class="navbar-brand">
       <span>🏝️ 國中生物 3D 探索群島</span>
       <span class="navbar-badge">7年級自然領域</span>
     </a>
     <div class="nav-actions">
+      <a href="https://zeroseven-hue.github.io/bio-dashboard/" class="btn-nav" style="background: rgba(245, 158, 11, 0.18); border-color: #f59e0b; color: #fde68a; text-decoration:none;">
+        🏠 返回大廳五
+      </a>
       <a href="dashboard.html" class="btn-nav" style="background: #2a584a; border-color: #527a6c; color: #ffffff; text-decoration:none;">
         📊 教師即時繳交儀表板
       </a>
       <span style="font-size: 0.9rem; color: #b8ccbe;">智慧白板派卷系統</span>
     </div>
   </header>
-
-  <!-- 全大廳統一 1~6 號導覽列（本專區隸屬大廳五） -->
-  <div class="hall6-nav-strip">
-    <nav class="unified-hall-nav" aria-label="全系統六大廳導覽">
-      <a href="https://zeroseven-hue.github.io/bio-games/" class="nav-chip hall-chip-1"><span>🎮</span> 大廳一：共用題庫遊戲</a>
-      <a href="https://zeroseven-hue.github.io/bio-standalone-games/" class="nav-chip hall-chip-2"><span>🧩</span> 大廳二：獨立單元遊戲</a>
-      <a href="https://zeroseven-hue.github.io/bio-tools/" class="nav-chip hall-chip-3"><span>🛠️</span> 大廳三：課堂教學工具</a>
-      <a href="https://zeroseven-hue.github.io/bio-classroom/" class="nav-chip hall-chip-4"><span>🏫</span> 大廳四：班級經營神器</a>
-      <a href="https://zeroseven-hue.github.io/bio-dashboard/" class="nav-chip hall-chip-5 active"><span>📊</span> 大廳五：課堂評量神器</a>
-      <a href="https://zeroseven-hue.github.io/bio-review/" class="nav-chip hall-chip-6"><span>💎</span> 大廳六：寒暑輔複習</a>
-    </nav>
-  </div>
 
   <div class="container">
     
